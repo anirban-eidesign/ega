@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EGA Academy MSP Platform</title>
+    <script type="module" crossorigin src="./assets/index-DsWyf2Yz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DNWYPnby.css">
+  
+<script>
+(function() {
+  const currentPath = window.location.pathname;
+  const baseTag = document.querySelector('base');
+  
+  // If no base tag exists, create one
+  let baseElement = baseTag;
+  if (!baseElement) {
+    const newBase = document.createElement('base');
+    document.head.prepend(newBase);
+    baseElement = newBase;
+  }
+  
+  // Determine the correct base path
+  let basePath = '/';
+  if (currentPath !== '/') {
+    const parts = currentPath.split('/').filter(Boolean);
+    // For paths like /Tech/dist/, we want /Tech/dist/ as the base
+    if (parts.length > 0) {
+      basePath = '/' + parts.join('/') + '/';
+      // Remove 'index.html' if it's in the path
+      basePath = basePath.replace('/index.html/', '/');
+    }
+  }
+  
+  // Set the base href if it's different
+  if (baseElement.getAttribute('href') !== basePath) {
+    baseElement.setAttribute('href', basePath);
+    console.info('🔄 Base path dynamically adjusted to:', basePath);
+  }
+})();
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
